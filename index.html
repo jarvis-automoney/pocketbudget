@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PocketBudget — The Pocketbook successor Aussies actually wanted</title>
+<meta name="description" content="Built for Aussies who got dumped by Pocketbook. Fortnightly pay cycles, Open Banking sync, real budget bars. Founder price locked at $89/yr.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    color: #1a1a1a;
+    background: #fafaf7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 24px 20px 80px; }
+  .hero { padding: 40px 0 24px; }
+  .eyebrow {
+    display: inline-block;
+    background: #fff3cd;
+    color: #6b4d00;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    letter-spacing: 0.3px;
+  }
+  h1 {
+    font-size: 34px;
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 14px;
+  }
+  h1 span { color: #d33a2c; }
+  .sub {
+    font-size: 18px;
+    color: #444;
+    margin-bottom: 28px;
+  }
+  .cta-block {
+    background: #1a1a1a;
+    border-radius: 14px;
+    padding: 22px 20px;
+    color: #fff;
+    margin: 24px 0;
+  }
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .price { font-size: 32px; font-weight: 800; }
+  .price-suffix { font-size: 15px; color: #bbb; }
+  .price-alt { font-size: 14px; color: #ccc; margin-bottom: 14px; }
+  .strike { text-decoration: line-through; opacity: 0.55; }
+  .btn {
+    display: block;
+    width: 100%;
+    background: #d33a2c;
+    color: #fff;
+    text-decoration: none;
+    text-align: center;
+    padding: 16px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 17px;
+    border: 0;
+    cursor: pointer;
+    transition: transform 0.05s ease, background 0.15s ease;
+  }
+  .btn:hover { background: #b8301f; }
+  .btn:active { transform: scale(0.98); }
+  .btn-note { display: block; text-align: center; font-size: 13px; color: #bbb; margin-top: 10px; }
+  .badge-soon {
+    display: inline-block;
+    background: #ffefef;
+    color: #d33a2c;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 40px 0 14px;
+    letter-spacing: -0.2px;
+  }
+  .features { list-style: none; }
+  .features li {
+    background: #fff;
+    border: 1px solid #ececea;
+    border-radius: 10px;
+    padding: 16px 16px 14px;
+    margin-bottom: 10px;
+  }
+  .features .ft-title {
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .features .ft-title::before {
+    content: "✓";
+    color: #2e7d32;
+    font-weight: 800;
+  }
+  .features .ft-body { font-size: 14.5px; color: #555; }
+  .features .tag {
+    display: inline-block;
+    background: #e8f5e9;
+    color: #1b5e20;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-left: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .compare {
+    background: #fff;
+    border: 1px solid #ececea;
+    border-radius: 10px;
+    padding: 18px;
+    font-size: 14.5px;
+  }
+  .compare-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0eeea;
+  }
+  .compare-row:last-child { border-bottom: 0; }
+  .compare-row .label { color: #444; }
+  .compare-row .yes { color: #2e7d32; font-weight: 700; }
+  .compare-row .no { color: #c62828; font-weight: 700; }
+  .compare-head {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4px;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: #888;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #ececea;
+    margin-bottom: 6px;
+  }
+  .compare-line {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4px;
+    padding: 9px 0;
+    border-bottom: 1px solid #f4f2ee;
+    font-size: 13.5px;
+    align-items: center;
+  }
+  .compare-line:last-child { border-bottom: 0; }
+  .compare-line .ok { color: #2e7d32; font-weight: 700; }
+  .compare-line .no { color: #c62828; font-weight: 700; }
+  .compare-line .meh { color: #b58900; font-weight: 700; }
+  .preview {
+    background: #fff;
+    border: 1px solid #ececea;
+    border-radius: 12px;
+    padding: 18px 16px;
+    margin: 14px 0;
+  }
+  .preview .row { margin-bottom: 14px; }
+  .preview .row:last-child { margin-bottom: 0; }
+  .preview .bud-title {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .preview .bud-title .amt { color: #666; font-weight: 500; }
+  .bar {
+    background: #f0eeea;
+    border-radius: 6px;
+    height: 10px;
+    overflow: hidden;
+  }
+  .bar .fill { height: 100%; border-radius: 6px; }
+  .fill-green { background: #43a047; }
+  .fill-amber { background: #f9a825; }
+  .fill-red { background: #e53935; }
+  .preview-cap {
+    font-size: 12px;
+    color: #888;
+    text-align: center;
+    margin-top: 10px;
+    font-style: italic;
+  }
+  form {
+    background: #fff;
+    border: 1px solid #ececea;
+    border-radius: 12px;
+    padding: 22px 18px;
+    margin-top: 16px;
+  }
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+    margin-top: 14px;
+  }
+  label:first-of-type { margin-top: 0; }
+  input[type="text"], input[type="email"], textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d8d6d1;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    background: #fafaf7;
+    transition: border 0.15s ease;
+  }
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: #d33a2c;
+    background: #fff;
+  }
+  textarea { resize: vertical; min-height: 90px; }
+  .form-submit {
+    margin-top: 18px;
+    background: #1a1a1a;
+  }
+  .form-submit:hover { background: #000; }
+  .stats {
+    display: flex;
+    gap: 10px;
+    margin: 18px 0 0;
+    flex-wrap: wrap;
+  }
+  .stat {
+    flex: 1;
+    min-width: 130px;
+    background: #fff;
+    border: 1px solid #ececea;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .stat .n { font-size: 22px; font-weight: 800; color: #d33a2c; }
+  .stat .l { font-size: 12px; color: #666; margin-top: 2px; }
+  footer {
+    margin-top: 50px;
+    padding-top: 24px;
+    border-top: 1px solid #ececea;
+    font-size: 13px;
+    color: #888;
+    text-align: center;
+  }
+  footer p { margin-bottom: 6px; }
+  .built-by { font-size: 12px; }
+  @media (min-width: 720px) {
+    h1 { font-size: 44px; }
+    .wrap { padding: 40px 24px 100px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">For the Pocketbook refugees 🇦🇺</span>
+    <h1>How good was <span>Pocketbook</span>, right?</h1>
+    <p class="sub">Then they killed it. Frollo can't do fortnightly pay. YNAB doesn't know what a BPAY is. So I'm building the one we actually want.</p>
+
+    <div class="cta-block" id="pre-order">
+      <div class="price-row">
+        <span class="price">$89</span>
+        <span class="price-suffix">/year — founder locked forever</span>
+      </div>
+      <div class="price-alt">or $14.99/mo · <span class="strike">$129/yr</span> after launch</div>
+      <a href="#waitlist" class="btn">Lock founder price — $89/yr<span class="badge-soon">Coming Soon</span></a>
+      <span class="btn-note">Be first in line. No card charged today. Pre-order opens at launch.</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="n">7+</div><div class="l">Aussies already lined up</div></div>
+      <div class="stat"><div class="n">$89</div><div class="l">Founder yearly — never goes up</div></div>
+      <div class="stat"><div class="n">AU</div><div class="l">Built here, for here</div></div>
+    </div>
+  </section>
+
+  <h2>What it actually does</h2>
+  <ul class="features">
+    <li>
+      <div class="ft-title">Fortnightly pay cycles<span class="tag">Frollo can't</span></div>
+      <div class="ft-body">Budget resets every payday — weekly, fortnightly, or monthly. Like Pocketbook did. Like your actual life works.</div>
+    </li>
+    <li>
+      <div class="ft-title">AU bank sync via Open Banking<span class="tag">CDR</span></div>
+      <div class="ft-body">CBA, NAB, Westpac, ANZ, ING, Macquarie, Up, plus the smaller ones. Auto-categorised. No more CSV exports.</div>
+    </li>
+    <li>
+      <div class="ft-title">Budget bars that just work</div>
+      <div class="ft-body">Green, amber, red. You know how much groceries you've got left this fortnight in two seconds flat.</div>
+    </li>
+    <li>
+      <div class="ft-title">Bills predicted before they hit</div>
+      <div class="ft-body">Reckons your electricity bill is due Tuesday. You can plan for it. The way Pocketbook did.</div>
+    </li>
+    <li>
+      <div class="ft-title">Your data stays in AU</div>
+      <div class="ft-body">Servers in Sydney. No flogging your spending to advertisers. That was the whole point.</div>
+    </li>
+  </ul>
+
+  <h2>The bars (yeah, the bars)</h2>
+  <div class="preview">
+    <div class="row">
+      <div class="bud-title"><span>Groceries</span><span class="amt">$280 / $400 fortnight</span></div>
+      <div class="bar"><div class="fill fill-green" style="width: 70%;"></div></div>
+    </div>
+    <div class="row">
+      <div class="bud-title"><span>Eating out</span><span class="amt">$165 / $200 fortnight</span></div>
+      <div class="bar"><div class="fill fill-amber" style="width: 82%;"></div></div>
+    </div>
+    <div class="row">
+      <div class="bud-title"><span>Fuel</span><span class="amt">$210 / $180 fortnight</span></div>
+      <div class="bar"><div class="fill fill-red" style="width: 100%;"></div></div>
+    </div>
+    <div class="row">
+      <div class="bud-title"><span>Subs &amp; bills</span><span class="amt">$94 / $250 fortnight</span></div>
+      <div class="bar"><div class="fill fill-green" style="width: 37%;"></div></div>
+    </div>
+    <p class="preview-cap">Mockup. Real thing's coming.</p>
+  </div>
+
+  <h2>How it stacks up</h2>
+  <div class="compare">
+    <div class="compare-head">
+      <span>Feature</span><span>Frollo</span><span>YNAB</span><span>PocketBudget</span>
+    </div>
+    <div class="compare-line"><span>Fortnightly pay cycle</span><span class="no">No</span><span class="no">No</span><span class="ok">Yes</span></div>
+    <div class="compare-line"><span>AU bank Open Banking</span><span class="ok">Yes</span><span class="no">No</span><span class="ok">Yes</span></div>
+    <div class="compare-line"><span>Real budget bars</span><span class="meh">Meh</span><span class="ok">Yes</span><span class="ok">Yes</span></div>
+    <div class="compare-line"><span>Bill prediction</span><span class="meh">Basic</span><span class="no">No</span><span class="ok">Yes</span></div>
+    <div class="compare-line"><span>Built in AU</span><span class="ok">Yes</span><span class="no">No</span><span class="ok">Yes</span></div>
+    <div class="compare-line"><span>Yearly price</span><span>Free*</span><span>$165</span><span class="ok">$89</span></div>
+  </div>
+
+  <h2 id="waitlist">Get on the list</h2>
+  <form onsubmit="event.preventDefault(); this.querySelector('button').textContent='You\'re in 👌'; this.querySelector('button').disabled=true;">
+    <label for="name">Your name</label>
+    <input type="text" id="name" name="name" placeholder="Jess from Brissy" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" placeholder="you@email.com" required>
+
+    <label for="miss">What do you miss most about Pocketbook?</label>
+    <textarea id="miss" name="miss" placeholder="The fortnightly bars. The bill predictions. The simple feeling that someone in AU actually got it..."></textarea>
+
+    <button type="submit" class="btn form-submit">Save my founder spot</button>
+    <span class="btn-note" style="color:#888;">No spam. Launch update + early access invite. That's it.</span>
+  </form>
+
+  <footer>
+    <p>Built in 🇦🇺 by an ex-Pocketbook user who got sick of waiting.</p>
+    <p class="built-by">PocketBudget · pocketbudget.au · Not affiliated with the former Pocketbook app.</p>
+  </footer>
+
+</div>
+</body>
+</html>
